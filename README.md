@@ -2,7 +2,7 @@
 
 Turn a **public Trailhead page** into a folder of **GitHub-Flavored-Markdown study guides** — one numbered sub-folder per badge, each with a summary of the learnings and a **fully answered quiz with explanations**, built for quick revision.
 
-[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
+[![CI](https://github.com/shaikatmajumdar-gif/trailhead-crawler/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 
 ## Contents
 
