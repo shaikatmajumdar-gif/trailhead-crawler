@@ -1,0 +1,59 @@
+[build-system]
+requires = ["uv_build>=0.11.0,<0.12"]
+build-backend = "uv_build"
+
+[project]
+name = "trailhead-docs"
+version = "1.0.0"
+description = "Crawl a public Trailhead page and generate GFM study guides (summary + fully answered quiz) for every badge."
+readme = "README.md"
+requires-python = ">=3.15"
+keywords = ["trailhead", "salesforce", "study-guide", "markdown", "cli"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.15",
+  "Typing :: Typed",
+]
+dependencies = [
+  "anthropic>=0.40",
+  "click>=8.2",
+  "playwright>=1.49",
+  "pydantic>=2.10",
+]
+
+[project.scripts]
+trailhead-docs = "trailhead_docs.cli:main"
+
+[dependency-groups]
+dev = [
+  "markdown-it-py>=3.0",
+  "mypy>=1.13",
+  "pytest>=8.3",
+  "pytest-asyncio>=0.24",
+  "pytest-cov>=6.0",
+  "ruff>=0.8",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.15"
+strict = true
+files = ["src"]
+plugins = ["pydantic.mypy"]
+
+[tool.ruff.lint.per-file-ignores]
+# Typographic dashes/quotes are intentional (Trailhead titles, rendered guides).
+"*" = ["RUF001", "RUF002", "RUF003"]
+"tests/*" = ["E501"]
